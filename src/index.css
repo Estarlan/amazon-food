@@ -1,0 +1,197 @@
+/* Created: 15:43 09-Dec-2026 */
+/* Updated: 16:09 09-Dec-2026 */
+@import "tailwindcss";
+
+:root {
+  --bg: oklch(1.000 0.000 0);
+  --surface: oklch(0.972 0.004 60);
+  --surface-card: oklch(1.000 0.000 0);
+  --ink: oklch(0.145 0.006 40);
+  --muted: oklch(0.45 0.012 45);
+
+  --brand-orange: oklch(0.69 0.185 48);
+  --brand-orange-deep: oklch(0.58 0.185 43);
+  --brand-orange-soft: oklch(0.955 0.038 55);
+  --brand-green: oklch(0.74 0.165 128);
+  --brand-green-soft: oklch(0.955 0.042 132);
+  --brand-black: oklch(0.14 0.005 40);
+  --danger: oklch(0.55 0.21 25);
+
+  --border-subtle: oklch(0.895 0.008 55);
+  --border-bold: oklch(0.145 0.006 40);
+
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
+
+  /* Semantic z-index scale */
+  --z-base: 10;
+  --z-sticky: 20;
+  --z-bottom-nav: 30;
+  --z-drawer-backdrop: 40;
+  --z-drawer: 50;
+  --z-modal: 60;
+  --z-splash: 70;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp white cards — solid borders only (never ghost border + wide drop shadow) */
+.card-white {
+  background-color: var(--surface-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 16px;
+}
+
+.card-ink {
+  background-color: var(--surface-card);
+  border: 2px solid var(--border-bold);
+  border-radius: 16px;
+}
+
+.card-soft {
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+}
+
+.card-orange {
+  background-color: var(--brand-orange);
+  color: oklch(1.000 0.000 0);
+  border: 2px solid var(--border-bold);
+  border-radius: 16px;
+}
+
+/* Brand Buttons (pill geometry) */
+.btn-black {
+  background-color: var(--brand-black);
+  color: oklch(1.000 0.000 0);
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+}
+
+.btn-black:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.btn-black:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-orange {
+  background-color: var(--brand-orange);
+  color: oklch(1.000 0.000 0);
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease;
+}
+
+.btn-orange:hover:not(:disabled) {
+  background-color: var(--brand-orange-deep);
+  transform: translateY(-1px);
+}
+
+.btn-orange:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-outline {
+  background-color: var(--bg);
+  color: var(--ink);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--border-bold);
+  background-color: var(--surface);
+}
+
+.brand-input {
+  width: 100%;
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.brand-input::placeholder {
+  color: oklch(0.55 0.01 45);
+}
+
+.brand-input:focus {
+  background-color: var(--bg);
+  border-color: var(--brand-orange);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: oklch(1 0 0);
+    color: oklch(0.14 0 0);
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-card {
+    border: 2px solid oklch(0.14 0 0);
+    background: oklch(1 0 0);
+    color: oklch(0.14 0 0);
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,15 @@
+# Created: 12:34 29-Dec-2026
+node_modules/
+dist/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+.env
+.env.*
+.DS_Store
+*.log
+rescate-dic-2026/
+assets-pro/
+PROMPTS-*.txt
+PROMPTS-*.md
+scripts/__pycache__/
